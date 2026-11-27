@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSS Dashboard and Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<main>
+  <h1>Dashboard and analytics</h1>
+  <p class="sub">Room use, faculty load, and attendance for 1st Semester AY 2026–27. This is subsystem 3.12 of the Class Scheduling System, with charts drawn by a third-party component.</p>
+
+  <section class="kpis" aria-label="Key figures" id="kpis"></section>
+
+  <div class="grid">
+    <section class="panel wide" id="p-rooms">
+      <h2>Room utilization</h2>
+      <p>Share of weekly time slots booked. Amber rooms are above 85% and grey rooms are below 40%.</p>
+      <div class="box"><canvas id="c-rooms" role="img" aria-label="Bar chart of weekly utilization per room"></canvas></div>
+      <div class="fail">The chart component could not load. The rest of the dashboard still works.</div>
+    </section>
+    <section class="panel" id="p-load">
+      <h2>Faculty load distribution</h2>
+      <p>Assigned units against each teacher’s weekly maximum. Amber means at the limit.</p>
+      <div class="box"><canvas id="c-load" role="img" aria-label="Bar chart of assigned units versus maximum units per teacher"></canvas></div>
+      <div class="fail">The chart component could not load.</div>
+    </section>
+    <section class="panel" id="p-days">
+      <h2>Classes per day</h2>
+      <p>Scheduled slots by weekday, to spot crowded days.</p>
+      <div class="box"><canvas id="c-days" role="img" aria-label="Bar chart of scheduled slots per weekday"></canvas></div>
+      <div class="fail">The chart component could not load.</div>
+    </section>
+    <section class="panel" id="p-qr">
+      <h2>QR check-in results</h2>
+      <p>Attendance records for the term so far.</p>
+      <div class="box"><canvas id="c-qr" role="img" aria-label="Doughnut chart of on-time, late, and missed check-ins"></canvas></div>
+      <div class="fail">The chart component could not load.</div>
+    </section>
+    <section class="panel" id="p-fc">
+      <h2>Rooms needed per term</h2>
+      <p>Past terms and the forecast for the next two (predictive load forecasting).</p>
+      <div class="box"><canvas id="c-fc" role="img" aria-label="Line chart of rooms needed per term with a forecast"></canvas></div>
+      <div class="fail">The chart component could not load.</div>
+    </section>
+  </div>
+
+  <section class="panel about" aria-labelledby="about-h">
+    <h2 id="about-h">How the component is integrated</h2>
+    <dl>
+      <dt>Third-party component</dt><dd>Chart.js 4.4.1, an open-source charting library, loaded from the cdnjs CDN.</dd>
+      <dt>Component interface</dt><dd>The page only calls <code>new Chart(canvas, config)</code>. No chart code is written by hand.</dd>
+      <dt>Adapter</dt><dd>One small function per chart turns CSS data into a Chart.js config, so the component can be swapped without touching the data or the page.</dd>
+      <dt>Data source</dt><dd><code>api.getAnalytics()</code> returns JSON shaped like a <code>GET /analytics/summary</code> response from the CSS REST API (Deliverables 2 and 8). It returns sample data here.</dd>
+      <dt>Failure isolation</dt><dd>If the component fails to load, each chart panel shows a message and the key figures above stay visible.</dd>
+    </dl>
+    <p class="note">All figures on this page are sample data for demonstration.</p>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "class-scheduling-system",
+  "version": "0.1.0",
+  "description": "Class Scheduling System (CSS): web-based, conflict-free class scheduling for a school department. SIA101 group project.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true
+}
